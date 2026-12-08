@@ -11,6 +11,6 @@ $stmt->execute();
 $tasks = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 require 'includes/header.php';
 ?>
-<section class="page-heading"><div class="eyebrow">ОСОБИСТИЙ ПРОСТІР</div><h1>Мої завдання</h1><p>Завдання, у яких ти вказаний відповідальним користувачем.</p></section>
+<section class="page-heading"><div class="eyebrow">ОСОБИСТИЙ ПРОСТІР</div><h1>Мої завдання</h1><p>Завдання, у яких ти вказаний відповідальним користувачем.</p><div class="detail-actions"><a class="button" href="task_create.php">+ Нове завдання</a></div></section>
 <?php require 'includes/task_cards.php'; ?>
 <?php require 'includes/footer.php'; ?>

@@ -28,8 +28,9 @@ if ($projectId && $projectId > 0) {
 require 'includes/header.php';
 ?>
 <?php if ($project): ?>
+    <?php $joined = current_user() && is_project_member($conn, (int)$project['id'], (int)current_user()['id']); ?>
     <div class="breadcrumb"><a href="zavd1.php">Головна</a><span>/</span><a href="zavd3.php">Проєкти</a><span>/</span><span><?= h($project['name']) ?></span></div>
-    <section class="project-hero"><div><div class="eyebrow">ПРОЄКТ</div><h1><?= h($project['name']) ?></h1><p><?= nl2br(h($project['description'] ?? 'Опис проєкту не додано.')) ?></p><div class="project-owner">Власник: <strong><?= h($project['owner_name'] ?? 'Не вказано') ?></strong></div></div><?php if (current_user() && current_user()['role'] === 'admin'): ?><a class="button button-outline" href="admin/project_form.php?id=<?= (int)$project['id'] ?>">Редагувати проєкт</a><?php endif; ?></section>
+    <section class="project-hero"><div><div class="eyebrow">ПРОЄКТ</div><h1><?= h($project['name']) ?></h1><p><?= nl2br(h($project['description'] ?? 'Опис проєкту не додано.')) ?></p><div class="project-owner">Власник: <strong><?= h($project['owner_name'] ?? 'Не вказано') ?></strong></div></div><div class="project-actions"><?php if (current_user() && !$joined): ?><form method="post" action="project_join.php"><?php csrf_field(); ?><input type="hidden" name="project_id" value="<?= (int)$project['id'] ?>"><button class="button" type="submit">Приєднатися до проєкту</button></form><?php elseif ($joined): ?><span class="member-label">✓ Ви учасник проєкту</span><?php endif; ?><?php if (current_user() && current_user()['role'] === 'admin'): ?><a class="button button-outline" href="admin/project_form.php?id=<?= (int)$project['id'] ?>">Редагувати проєкт</a><?php endif; ?></div></section>
     <section class="section-block"><div class="section-heading"><div><h2>Завдання проєкту</h2><p>Завдання, пов’язані з цим проєктом</p></div></div><?php require 'includes/task_cards.php'; ?></section>
 <?php else: ?>
     <section class="page-heading"><div class="eyebrow">ОРГАНІЗАЦІЯ РОБОТИ</div><h1>Проєкти</h1><p>Усі проєкти та пов’язані з ними завдання.</p></section>

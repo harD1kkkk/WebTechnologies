@@ -1,5 +1,5 @@
 <?php if (empty($tasks)): ?>
-    <div class="empty-state"><div class="empty-icon">⌕</div><h3>Завдань поки немає</h3><p>Спробуйте змінити фільтри або додайте завдання в адмінпанелі.</p></div>
+    <div class="empty-state"><div class="empty-icon">⌕</div><h3>Завдань поки немає</h3><p>Спробуйте змінити фільтри або створіть нове завдання.</p><?php if (current_user()): ?><a class="button" href="<?= h($rootPrefix ?? '') ?><?= (current_user()['role'] ?? 'user') === 'admin' ? 'admin/task_form.php' : 'task_create.php' ?>">+ Додати завдання</a><?php endif; ?></div>
 <?php else: ?>
     <div class="task-grid">
         <?php foreach ($tasks as $task): ?>

@@ -1,6 +1,5 @@
-</main>
-<footer class="site-footer">
-    <div class="footer-inner"><span>Task Manager</span><span>PHP-проєкт · MySQL</span></div>
-</footer>
+    </main>
+    <footer class="site-footer"><span>Task Manager</span><span>Організовуйте роботу разом</span></footer>
+</div>
 </body>
 </html>

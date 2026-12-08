@@ -80,6 +80,6 @@ require 'includes/header.php';
         <div class="filter-actions"><button class="button" type="submit">Застосувати</button><a class="button button-light" href="zavd2.php">Скинути</a></div>
     </form>
 </section>
-<div class="results-line"><span>Знайдено: <strong><?= count($tasks) ?></strong></span><?php if (current_user() && current_user()['role'] === 'admin'): ?><a class="button button-small" href="admin/task_form.php">+ Додати завдання</a><?php endif; ?></div>
+<div class="results-line"><span>Знайдено: <strong><?= count($tasks) ?></strong></span><?php if (current_user()): ?><a class="button button-small" href="<?= (current_user()['role'] ?? 'user') === 'admin' ? 'admin/task_form.php' : 'task_create.php' ?>">+ Додати завдання</a><?php endif; ?></div>
 <?php require 'includes/task_cards.php'; ?>
 <?php require 'includes/footer.php'; ?>
